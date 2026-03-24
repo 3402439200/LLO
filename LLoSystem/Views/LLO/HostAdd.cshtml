@@ -1,0 +1,152 @@
+@{
+    ViewData["Title"] = "主办方注册";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/activity.css">
+    <style>
+        .form-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .form-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #ff9a9e;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+        }
+        .form-group textarea {
+            border-radius: 1rem;
+            resize: vertical;
+            min-height: 100px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            border: none;
+            border-radius: 2rem;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: #ff9a9e;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>🏠 主办方注册</h1>
+            <p>注册成为活动主办方，开始发布您的活动</p>
+        </div>
+
+        <div class="form-container">
+            <h2 class="form-title">新办方注册</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>主办方名称 *</label>
+                    <input type="text" name="name" required placeholder="请输入主办方名称" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label>用户名 *</label>
+                    <input type="text" name="username" required placeholder="请输入用户名（用于登录）" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label>密码 *</label>
+                    <input type="password" name="password" required placeholder="请输入密码" maxlength="256">
+                </div>
+                <div class="form-group">
+                    <label>联系人</label>
+                    <input type="text" name="position" placeholder="请输入联系人姓名" maxlength="30">
+                </div>
+                <div class="form-group">
+                    <label>联系电话</label>
+                    <input type="tel" name="phone" placeholder="请输入联系电话" maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label>联系地址</label>
+                    <input type="text" name="contactAddress" placeholder="请输入联系地址" maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label>所属地区 *</label>
+                    <input type="text" name="regionName" required placeholder="请输入所属地区（如：北京、上海、广州）" maxlength="30">
+                </div>
+                <button type="submit" class="submit-btn">提交注册</button>
+            </form>
+            <a href="/LLO" class="back-link">← 返回活动列表</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = {
+                name: formData.get('name'),
+                username: formData.get('username'),
+                password: formData.get('password'),
+                position: formData.get('position'),
+                phone: formData.get('phone'),
+                contactAddress: formData.get('contactAddress'),
+                regionName: formData.get('regionName')
+            };
+
+            fetch('/LLO/HostAdd', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    alert('注册成功！');
+                    location.href = '/LLO';
+                } else {
+                    alert('注册失败：' + result.message);
+                }
+            })
+            .catch(error => {
+                alert('注册失败：' + error.message);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+@{
+    ViewData["Title"] = "添加活动";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/activity.css">
+    <style>
+        .form-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .form-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #ff9a9e;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+        }
+        .form-group textarea {
+            border-radius: 1rem;
+            resize: vertical;
+            min-height: 100px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            border: none;
+            border-radius: 2rem;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: #ff9a9e;
+            text-decoration: none;
+        }
+        .user-info {
+            text-align: right;
+            padding: 0.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="user-info">
+            当前用户：<span id="userName"></span>
+        </div>
+
+        <div class="hero">
+            <h1>📅 添加新活动</h1>
+            <p>创建新的LLOONLY同人展活动</p>
+        </div>
+
+        <div class="form-container">
+            <h2 class="form-title">活动信息</h2>
+            <form id="activityForm">
+                <div class="form-group">
+                    <label>活动名称 *</label>
+                    <input type="text" name="name" required placeholder="请输入活动名称" maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label>活动时间 *</label>
+                    <input type="datetime-local" name="time" required>
+                </div>
+                <div class="form-group">
+                    <label>活动地点 *</label>
+                    <input type="text" name="venue" required placeholder="请输入活动地点">
+                </div>
+                <div class="form-group">
+                    <label>城市 *</label>
+                    <input type="text" name="city" required placeholder="请输入城市名称">
+                </div>
+                <div class="form-group">
+                    <label>票价</label>
+                    <input type="text" name="price" placeholder="请输入票价信息">
+                </div>
+                <div class="form-group">
+                    <label>交通指引</label>
+                    <textarea name="transport" placeholder="请输入交通指引"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>活动描述</label>
+                    <textarea name="description" placeholder="请输入活动描述"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>联系方式</label>
+                    <input type="text" name="contact" placeholder="请输入联系方式">
+                </div>
+                <button type="submit" class="submit-btn">提交活动</button>
+            </form>
+            <a href="/LLO" class="back-link">← 返回活动列表</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('userName').textContent = sessionStorage.getItem('SponsorName') || '未登录';
+
+        document.getElementById('activityForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('活动添加功能开发中...');
+        });
+    </script>
+</body>
+</html>

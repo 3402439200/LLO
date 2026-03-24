@@ -1,0 +1,96 @@
+-- =============================================
+-- LLO活动管理系统 - SQL Server 建表脚本
+-- =============================================
+USE master;
+GO
+
+-- 创建数据库（如需使用现有库可删除此段）
+CREATE DATABASE LLOActivityDB;
+GO
+
+USE LLOActivityDB;
+GO
+
+-- 1. 活动总系统表
+CREATE TABLE 活动总系统 (
+    system_id INT PRIMARY KEY IDENTITY(1,1),  -- 主键自增
+    system_name NVARCHAR(50) NOT NULL,
+    description NVARCHAR(200) NULL
+);
+GO
+
+-- 2. 地区表
+CREATE TABLE 地区 (
+    region_id INT PRIMARY KEY IDENTITY(1,1),
+    region_name NVARCHAR(30) NOT NULL,
+    region_desc NVARCHAR(100) NULL,
+    system_id INT NOT NULL,  -- 外键：所属总系统
+    -- 外键约束：系统管理地区 1:N
+    CONSTRAINT FK_地区_系统 FOREIGN KEY (system_id) 
+    REFERENCES 活动总系统(system_id)
+);
+GO
+
+-- 3. 主办方表
+CREATE TABLE 主办方 (
+    sponsor_id INT PRIMARY KEY IDENTITY(1,1),
+    name NVARCHAR(50) NOT NULL,
+    position NVARCHAR(30) NULL,
+    contact_address NVARCHAR(100) NULL,
+    phone NVARCHAR(20) NULL,
+    region_id INT NOT NULL,  -- 外键：所属地区
+    -- 外键约束：地区包含主办方 1:N
+    CONSTRAINT FK_主办方_地区 FOREIGN KEY (region_id) 
+    REFERENCES 地区(region_id)
+);
+GO
+
+-- 4. LLO活动表
+CREATE TABLE LLO_活动 (
+    activity_id INT PRIMARY KEY IDENTITY(1,1),
+    name NVARCHAR(100) NOT NULL,
+    time DATETIME NOT NULL,
+    ticket_price DECIMAL(10,2) NULL,
+    region_id INT NOT NULL,  -- 外键：活动地区
+    sponsor_id INT NOT NULL, -- 外键：活动主办方
+    -- 外键约束
+    CONSTRAINT FK_活动_地区 FOREIGN KEY (region_id) 
+    REFERENCES 地区(region_id),
+    CONSTRAINT FK_活动_主办方 FOREIGN KEY (sponsor_id) 
+    REFERENCES 主办方(sponsor_id)
+);
+GO
+
+-- 5. 参与者表
+CREATE TABLE 参与者 (
+    user_id INT PRIMARY KEY IDENTITY(1,1),
+    user_name NVARCHAR(30) NOT NULL,
+    contact_info NVARCHAR(50) NULL,
+    role NVARCHAR(20) NULL DEFAULT '普通用户'
+);
+GO
+
+-- 6. 查看记录表（处理多对多关系）
+CREATE TABLE 查看记录 (
+    view_id INT PRIMARY KEY IDENTITY(1,1),
+    user_id INT NOT NULL,
+    activity_id INT NOT NULL,
+    view_time DATETIME DEFAULT GETDATE(),  -- 默认当前时间
+    -- 外键约束
+    CONSTRAINT FK_记录_参与者 FOREIGN KEY (user_id) 
+    REFERENCES 参与者(user_id),
+    CONSTRAINT FK_记录_活动 FOREIGN KEY (activity_id) 
+    REFERENCES LLO_活动(activity_id)
+);
+GO
+
+-- =============================================
+-- 索引优化（可选，提升查询速度）
+-- =============================================
+CREATE NONCLUSTERED INDEX IDX_活动_地区 ON LLO_活动(region_id);
+CREATE NONCLUSTERED INDEX IDX_记录_用户 ON 查看记录(user_id);
+CREATE NONCLUSTERED INDEX IDX_记录_活动 ON 查看记录(activity_id);
+GO
+
+PRINT 'LLO活动管理系统 表创建完成！';
+GO

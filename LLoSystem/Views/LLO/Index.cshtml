@@ -1,0 +1,80 @@
+@{
+    ViewData["Title"] = "LoveLive! ONLY 同人展汇总";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/activity.css">
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>✨ LoveLive!  ONLY 同人展汇总 ✨</h1>
+            <p>全国多地粉丝聚会 · 每页8条 · 已结束活动自动排在末尾</p>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label>📍 城市</label>
+                <select id="cityFilter">
+                    <option value="all">全部</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>📌 状态</label>
+                <select id="statusFilter">
+                    <option value="all">全部</option>
+                    <option value="preparing">筹备中</option>
+                    <option value="selling">售票中</option>
+                    <option value="ended">已结束</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>📅 排序</label>
+                <select id="sortFilter">
+                    <option value="asc">日期升序</option>
+                    <option value="desc">日期降序</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <button id="registerBtn" class="page-btn" onclick="location.href='/LLO/HostAdd'">🏠 主办注册</button>
+            </div>
+            <div class="filter-group">
+                <button id="loginBtn" class="page-btn" onclick="location.href='/LLO/HostLogin'">🔐 主办登录</button>
+            </div>
+        </div>
+
+        <div class="city-badges" id="cityBadges"></div>
+
+        <div id="eventList" class="event-grid"></div>
+
+        <div id="paginationControls" class="pagination-container"></div>
+
+        <footer>
+            <p>本站为爱好者公益汇总网站，非官方。活动信息由各地同好会提供，请以官方公告为准。</p>
+            <p>📮 投稿/更新（只接受主办方）：QQ1737130342私聊 或通过 <a href="#">在线表单</a> 提交</p>
+        </footer>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="imageModal" class="modal">
+        <div class="image-modal-content" role="dialog" aria-label="海报大图预览">
+            <button class="image-close" id="closeImageModal" aria-label="关闭大图">&times;</button>
+            <img id="imageModalImg" src="" alt="活动海报大图">
+            <div id="imageModalInfo" class="image-info"></div>
+        </div>
+    </div>
+
+    <script src="~/js/activity.js"></script>
+</body>
+</html>
